@@ -4,6 +4,7 @@
  */
 package entities;
 
+import jakarta.json.bind.annotation.JsonbTransient;
 import jakarta.persistence.Basic;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -222,6 +223,7 @@ private String phone;
     }
 
     @XmlTransient
+    @JsonbTransient
     public List<Orders> getOrdersList() {
         return ordersList;
     }

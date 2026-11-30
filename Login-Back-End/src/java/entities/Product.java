@@ -4,6 +4,7 @@
  */
 package entities;
 
+import jakarta.json.bind.annotation.JsonbTransient;
 import jakarta.persistence.Basic;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -160,6 +161,7 @@ public class Product implements Serializable {
     }
 
     @XmlTransient
+    @JsonbTransient
     public List<Item> getItemList() {
         return itemList;
     }
