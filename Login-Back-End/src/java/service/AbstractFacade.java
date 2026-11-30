@@ -9,9 +9,7 @@ import java.util.List;
 
 /**
  *
- * @author E. Jamil
- * @author Abdel
- * @author javi
+ * @author ismael
  */
 public abstract class AbstractFacade<T> {
 

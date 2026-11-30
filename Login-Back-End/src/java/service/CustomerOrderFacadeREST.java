@@ -4,7 +4,7 @@
  */
 package service;
 
-import entities.Orders;
+import entities.CustomerOrder;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -24,27 +24,27 @@ import java.util.List;
  * @author ismael
  */
 @Stateless
-@Path("entities.orders")
-public class OrdersFacadeREST extends AbstractFacade<Orders> {
+@Path("entities.customerorder")
+public class CustomerOrderFacadeREST extends AbstractFacade<CustomerOrder> {
 
     @PersistenceContext(unitName = "Login-Back-EndPU")
     private EntityManager em;
 
-    public OrdersFacadeREST() {
-        super(Orders.class);
+    public CustomerOrderFacadeREST() {
+        super(CustomerOrder.class);
     }
 
     @POST
     @Override
     @Consumes({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
-    public void create(Orders entity) {
+    public void create(CustomerOrder entity) {
         super.create(entity);
     }
 
     @PUT
     @Path("{id}")
     @Consumes({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
-    public void edit(@PathParam("id") Long id, Orders entity) {
+    public void edit(@PathParam("id") Long id, CustomerOrder entity) {
         super.edit(entity);
     }
 
@@ -57,21 +57,21 @@ public class OrdersFacadeREST extends AbstractFacade<Orders> {
     @GET
     @Path("{id}")
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
-    public Orders find(@PathParam("id") Long id) {
+    public CustomerOrder find(@PathParam("id") Long id) {
         return super.find(id);
     }
 
     @GET
     @Override
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
-    public List<Orders> findAll() {
+    public List<CustomerOrder> findAll() {
         return super.findAll();
     }
 
     @GET
     @Path("{from}/{to}")
     @Produces({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
-    public List<Orders> findRange(@PathParam("from") Integer from, @PathParam("to") Integer to) {
+    public List<CustomerOrder> findRange(@PathParam("from") Integer from, @PathParam("to") Integer to) {
         return super.findRange(new int[]{from, to});
     }
 

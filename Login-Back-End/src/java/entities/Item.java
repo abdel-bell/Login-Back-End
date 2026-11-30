@@ -17,6 +17,7 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import jakarta.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.annotation.XmlTransient;
 import java.io.Serializable;
 
 /**
@@ -48,7 +49,7 @@ public class Item implements Serializable {
     private int quantity;
     @JoinColumn(name = "order_id", referencedColumnName = "id", insertable = false, updatable = false)
     @ManyToOne(optional = false, fetch = FetchType.EAGER)
-    private Orders orders;
+    private CustomerOrder customerOrder;
     @JoinColumn(name = "product_id", referencedColumnName = "id", insertable = false, updatable = false)
     @ManyToOne(optional = false, fetch = FetchType.EAGER)
     private Product product;
@@ -94,12 +95,13 @@ public class Item implements Serializable {
         this.quantity = quantity;
     }
 
-    public Orders getOrders() {
-        return orders;
+    @XmlTransient
+    public CustomerOrder getCustomerOrder() {
+        return customerOrder;
     }
 
-    public void setOrders(Orders orders) {
-        this.orders = orders;
+    public void setCustomerOrder(CustomerOrder customerOrder) {
+        this.customerOrder = customerOrder;
     }
 
     public Product getProduct() {

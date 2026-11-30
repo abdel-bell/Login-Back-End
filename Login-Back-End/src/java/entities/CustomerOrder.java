@@ -4,6 +4,7 @@
  */
 package entities;
 
+import jakarta.json.bind.annotation.JsonbTransient;
 import jakarta.persistence.Basic;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -35,17 +36,17 @@ import java.util.List;
  * @author ismael
  */
 @Entity
-@Table(name = "orders")
+@Table(name = "`order`")   
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Orders.findAll", query = "SELECT o FROM Orders o"),
-    @NamedQuery(name = "Orders.findById", query = "SELECT o FROM Orders o WHERE o.id = :id"),
-    @NamedQuery(name = "Orders.findByDate", query = "SELECT o FROM Orders o WHERE o.date = :date"),
-    @NamedQuery(name = "Orders.findByStatus", query = "SELECT o FROM Orders o WHERE o.status = :status"),
-    @NamedQuery(name = "Orders.findByTotal", query = "SELECT o FROM Orders o WHERE o.total = :total"),
-    @NamedQuery(name = "Orders.findByPayMethod", query = "SELECT o FROM Orders o WHERE o.payMethod = :payMethod"),
-    @NamedQuery(name = "Orders.findByUpdatedAt", query = "SELECT o FROM Orders o WHERE o.updatedAt = :updatedAt")})
-public class Orders implements Serializable {
+    @NamedQuery(name = "CustomerOrder.findAll", query = "SELECT c FROM CustomerOrder c"),
+    @NamedQuery(name = "CustomerOrder.findById", query = "SELECT c FROM CustomerOrder c WHERE c.id = :id"),
+    @NamedQuery(name = "CustomerOrder.findByDate", query = "SELECT c FROM CustomerOrder c WHERE c.date = :date"),
+    @NamedQuery(name = "CustomerOrder.findByStatus", query = "SELECT c FROM CustomerOrder c WHERE c.status = :status"),
+    @NamedQuery(name = "CustomerOrder.findByTotal", query = "SELECT c FROM CustomerOrder c WHERE c.total = :total"),
+    @NamedQuery(name = "CustomerOrder.findByPayMethod", query = "SELECT c FROM CustomerOrder c WHERE c.payMethod = :payMethod"),
+    @NamedQuery(name = "CustomerOrder.findByUpdatedAt", query = "SELECT c FROM CustomerOrder c WHERE c.updatedAt = :updatedAt")})
+public class CustomerOrder implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -80,20 +81,20 @@ public class Orders implements Serializable {
     @Column(name = "updated_at")
     @Temporal(TemporalType.TIMESTAMP)
     private Date updatedAt;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "orders", fetch = FetchType.EAGER)
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "customerOrder", fetch = FetchType.EAGER)
     private List<Item> itemList;
     @JoinColumn(name = "user_id", referencedColumnName = "id")
     @ManyToOne(optional = false, fetch = FetchType.EAGER)
     private User userId;
 
-    public Orders() {
+    public CustomerOrder() {
     }
 
-    public Orders(Long id) {
+    public CustomerOrder(Long id) {
         this.id = id;
     }
 
-    public Orders(Long id, Date date, String status, BigDecimal total, Date updatedAt) {
+    public CustomerOrder(Long id, Date date, String status, BigDecimal total, Date updatedAt) {
         this.id = id;
         this.date = date;
         this.status = status;
@@ -157,7 +158,7 @@ public class Orders implements Serializable {
         this.updatedAt = updatedAt;
     }
 
-    @XmlTransient
+    @JsonbTransient
     public List<Item> getItemList() {
         return itemList;
     }
@@ -184,10 +185,10 @@ public class Orders implements Serializable {
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof Orders)) {
+        if (!(object instanceof CustomerOrder)) {
             return false;
         }
-        Orders other = (Orders) object;
+        CustomerOrder other = (CustomerOrder) object;
         if ((this.id == null && other.id != null) || (this.id != null && !this.id.equals(other.id))) {
             return false;
         }
@@ -196,7 +197,7 @@ public class Orders implements Serializable {
 
     @Override
     public String toString() {
-        return "entities.Orders[ id=" + id + " ]";
+        return "entities.CustomerOrder[ id=" + id + " ]";
     }
     
 }

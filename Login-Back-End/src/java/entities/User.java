@@ -4,6 +4,7 @@
  */
 package entities;
 
+import jakarta.json.bind.annotation.JsonbTransient;
 import jakarta.persistence.Basic;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -28,7 +29,7 @@ import java.util.List;
  * @author ismael
  */
 @Entity
-@Table(name = "user")
+@Table(name = "`user`")          
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "User.findAll", query = "SELECT u FROM User u"),
@@ -44,7 +45,6 @@ import java.util.List;
     @NamedQuery(name = "User.findByState", query = "SELECT u FROM User u WHERE u.state = :state"),
     @NamedQuery(name = "User.findByStreet", query = "SELECT u FROM User u WHERE u.street = :street"),
     @NamedQuery(name = "User.findByRole", query = "SELECT u FROM User u WHERE u.role = :role")})
-
 public class User implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -94,7 +94,7 @@ public class User implements Serializable {
     @Column(name = "role")
     private String role;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "userId", fetch = FetchType.EAGER)
-    private List<Orders> ordersList;
+    private List<CustomerOrder> customerOrderList;
 
     public User() {
     }
@@ -206,13 +206,14 @@ public class User implements Serializable {
         this.role = role;
     }
 
+    @JsonbTransient
     @XmlTransient
-    public List<Orders> getOrdersList() {
-        return ordersList;
+    public List<CustomerOrder> getCustomerOrderList() {
+        return customerOrderList;
     }
 
-    public void setOrdersList(List<Orders> ordersList) {
-        this.ordersList = ordersList;
+    public void setCustomerOrderList(List<CustomerOrder> customerOrderList) {
+        this.customerOrderList = customerOrderList;
     }
 
     @Override
@@ -239,6 +240,5 @@ public class User implements Serializable {
     public String toString() {
         return "entities.User[ id=" + id + " ]";
     }
-
     
 }
