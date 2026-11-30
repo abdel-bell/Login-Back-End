@@ -28,7 +28,7 @@
             -->
             <property name="hibernate.transaction.jta.platform" value="org.hibernate.service.jta.platform.internal.SunOneJtaPlatform"/>
             <!-- DB Catalog and Action -->
-            <property name="hibernate.default_catalog" value="signdb"/>
+            <property name="hibernate.default_catalog" value="distribution_db"/>
             <property name="jakarta.persistence.schema-generation.database.action" value="none"/>
             <!-- Forzar el envío de datos antes de terminar la transacción -->
             <property name="jakarta.persistence.flush-mode" value="AUTO"/>
