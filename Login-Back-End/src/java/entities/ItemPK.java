@@ -12,7 +12,7 @@ import java.io.Serializable;
 
 /**
  *
- * @author ismael
+ * @author ismah
  */
 @Embeddable
 public class ItemPK implements Serializable {

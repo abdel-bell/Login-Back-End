@@ -159,6 +159,7 @@ public class CustomerOrder implements Serializable {
     }
 
     @JsonbTransient
+    @XmlTransient
     public List<Item> getItemList() {
         return itemList;
     }

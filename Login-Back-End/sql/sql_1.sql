@@ -15,8 +15,7 @@ CREATE TABLE `user` (
     password VARCHAR(255) NOT NULL,
     state VARCHAR(100),
     street VARCHAR(150),
-    role ENUM('CUSTOMER', 'ADMINISTRATOR')
-        NOT NULL DEFAULT 'CUSTOMER'
+    role ENUM('CUSTOMER', 'ADMINISTRATOR') NOT NULL DEFAULT 'CUSTOMER'
 ) ENGINE=InnoDB;
 
 CREATE TABLE product (
@@ -27,14 +26,26 @@ CREATE TABLE product (
     category VARCHAR(50),
     brand VARCHAR(50),
     description TEXT,
+    image LONGBLOB,
     active BOOLEAN NOT NULL DEFAULT TRUE
+) ENGINE=InnoDB;
+
+CREATE TABLE stock_item (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    serial_number VARCHAR(120) NOT NULL UNIQUE,
+    entry_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    product_id BIGINT NOT NULL,
+    CONSTRAINT fk_stock_item_product FOREIGN KEY (product_id)
+        REFERENCES product(id)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
 CREATE TABLE `order` (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
     date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    status VARCHAR(30) NOT NULL,
-    total DECIMAL(10,2) NOT NULL DEFAULT 0,
+    status ENUM('PENDING', 'COMPLETED') NOT NULL DEFAULT 'PENDING',
+    total DECIMAL(10,2) NOT NULL DEFAULT 0.00,
     pay_method VARCHAR(30),
     address TEXT,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -42,40 +53,43 @@ CREATE TABLE `order` (
     user_id BIGINT NOT NULL,
     CONSTRAINT fk_order_user FOREIGN KEY (user_id)
         REFERENCES `user`(id)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
 CREATE TABLE item (
     order_id BIGINT NOT NULL,
     product_id BIGINT NOT NULL,
-    name VARCHAR(100) NOT NULL,
-    quantity INT NOT NULL,
+    quantity INT NOT NULL CHECK (quantity > 0),
     PRIMARY KEY (order_id, product_id),
     CONSTRAINT fk_item_order FOREIGN KEY (order_id)
-        REFERENCES `order`(id) ON DELETE CASCADE,
+        REFERENCES `order`(id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
     CONSTRAINT fk_item_product FOREIGN KEY (product_id)
         REFERENCES product(id)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- Usuarios (IDs 1, 2 y 3)
-INSERT INTO `user` (zip, phone, city, email, firstName, lastName, middleInitial, password, state, street, role) VALUES
-(28001, '600-111-222', 'Madrid', 'admin@distribution.com', 'Ismael', 'García', 'A', 'admin123', 'Madrid', 'Calle Gran Vía 42', 'ADMINISTRATOR'),
-(08001, '600-333-444', 'Barcelona', 'laura.perez@ejemplo.com', 'Laura', 'Pérez', 'M', '1234', 'Cataluña', 'Avinguda Diagonal 120', 'CUSTOMER'),
-(41001, '600-555-666', 'Sevilla', 'carlos.ruiz@ejemplo.com', 'Carlos', 'Ruiz', NULL, '1234', 'Andalucía', 'Calle Sierpes 15', 'CUSTOMER');
-
--- Productos (IDs 1, 2, 3 y 4)
+-- Datos iniciales de prueba
+INSERT INTO `user` (zip, phone, city, email, firstName, lastName, password, state, street, role) VALUES
+(28041, '600111222', 'Madrid', 'admin@example.com', 'Admin', 'Sistema', '1234Ejemplo', 'Madrid', 'Calle Mayor 1', 'ADMINISTRATOR'),
+(28041, '600333444', 'Madrid', 'cliente@example.com', 'Carlos', 'Ruiz', '1234Ejemplo', 'Madrid', 'Avenida de Andalucia 10', 'CUSTOMER');
 INSERT INTO product (name, price, stock, category, brand, description, active) VALUES
-('Teclado Mecánico RGB', 69.99, 25, 'Periféricos', 'Logitech', 'Teclado mecánico con switches táctiles y retroiluminación personalizable', TRUE),
-('Ratón Inalámbrico Pro', 45.50, 40, 'Periféricos', 'Razer', 'Ratón ergonómico ultraligero con sensor óptico de 16000 DPI', TRUE),
-('Monitor 27 pulgadas 4K', 299.00, 10, 'Monitores', 'Dell', 'Panel IPS UHD con bordes ultrafinos y soporte ajustable', TRUE),
-('Cable HDMI 2.1 Trenzado', 12.99, 0, 'Accesorios', 'UGREEN', 'Cable de alta velocidad 8K@60Hz de 2 metros (agotado/inactivo para pruebas)', FALSE);
+('Tarjeta Grafica RTX 4060 8GB', 319.99, 2, 'Componentes', 'MSI', 'GPU GDDR6 8GB para gaming y desarrollo', TRUE),
+('Memoria RAM DDR5 16GB', 74.50, 2, 'Componentes', 'Kingston', 'Modulo DDR5 5200MHz', TRUE);
 
--- Pedidos (IDs 1 y 2)
+INSERT INTO stock_item (serial_number, entry_date, product_id) VALUES
+('SN-MSI-4060-0001', '2026-12-01 10:00:00', 1),
+('SN-MSI-4060-0002', '2026-12-01 10:05:00', 1),
+('SN-KNG-DDR5-0001', '2026-12-02 09:30:00', 2),
+('SN-KNG-DDR5-0002', '2026-12-02 09:35:00', 2);
+
 INSERT INTO `order` (status, total, pay_method, address, user_id) VALUES
-('ENTREGADO', 115.49, 'TARJETA', 'Avinguda Diagonal 120, 08001 Barcelona', 2),
-('PENDIENTE', 299.00, 'PAYPAL', 'Calle Sierpes 15, 41001 Sevilla', 3);
+('PENDING', 319.99, 'CARD', 'Avenida de Andalucia 10, Madrid', 2),
+('COMPLETED', 74.50, 'PAYPAL', 'Avenida de Andalucia 10, Madrid', 2);
 
--- Líneas de pedido / Items
-INSERT INTO item (order_id, product_id, name, quantity) VALUES
-(1, 1, 'Teclado Mecánico RGB', 1),
-(1, 2, 'Ratón Inalámbrico Pro', 1),
-(2, 3, 'Monitor 27 pulgadas 4K', 1);
+INSERT INTO item (order_id, product_id, quantity) VALUES
+(1, 1, 1),
+(2, 2, 1);

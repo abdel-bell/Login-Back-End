@@ -23,7 +23,7 @@ import java.util.List;
 
 /**
  *
- * @author ismael
+ * @author ismah
  */
 @Stateless
 @Path("entities.item")

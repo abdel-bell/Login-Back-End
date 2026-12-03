@@ -4,6 +4,7 @@
  */
 package entities;
 
+import jakarta.json.bind.annotation.JsonbTransient;
 import jakarta.persistence.Basic;
 import jakarta.persistence.Column;
 import jakarta.persistence.EmbeddedId;
@@ -95,6 +96,7 @@ public class Item implements Serializable {
         this.quantity = quantity;
     }
 
+    @JsonbTransient
     @XmlTransient
     public CustomerOrder getCustomerOrder() {
         return customerOrder;
