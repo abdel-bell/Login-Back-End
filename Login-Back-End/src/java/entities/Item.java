@@ -1,6 +1,6 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+- Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+- Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package entities;
 
@@ -16,14 +16,13 @@ import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlTransient;
 import java.io.Serializable;
 
 /**
  *
- * @author ismael
+- @author ismah
  */
 @Entity
 @Table(name = "item")
@@ -32,18 +31,12 @@ import java.io.Serializable;
     @NamedQuery(name = "Item.findAll", query = "SELECT i FROM Item i"),
     @NamedQuery(name = "Item.findByOrderId", query = "SELECT i FROM Item i WHERE i.itemPK.orderId = :orderId"),
     @NamedQuery(name = "Item.findByProductId", query = "SELECT i FROM Item i WHERE i.itemPK.productId = :productId"),
-    @NamedQuery(name = "Item.findByName", query = "SELECT i FROM Item i WHERE i.name = :name"),
     @NamedQuery(name = "Item.findByQuantity", query = "SELECT i FROM Item i WHERE i.quantity = :quantity")})
 public class Item implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @EmbeddedId
     protected ItemPK itemPK;
-    @Basic(optional = false)
-    @NotNull
-    @Size(min = 1, max = 100)
-    @Column(name = "name")
-    private String name;
     @Basic(optional = false)
     @NotNull
     @Column(name = "quantity")
@@ -62,9 +55,8 @@ public class Item implements Serializable {
         this.itemPK = itemPK;
     }
 
-    public Item(ItemPK itemPK, String name, int quantity) {
+    public Item(ItemPK itemPK, int quantity) {
         this.itemPK = itemPK;
-        this.name = name;
         this.quantity = quantity;
     }
 
@@ -78,14 +70,6 @@ public class Item implements Serializable {
 
     public void setItemPK(ItemPK itemPK) {
         this.itemPK = itemPK;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
     }
 
     public int getQuantity() {
